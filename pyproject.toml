@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "privesc-playground"
+version = "0.1.0"
+description = "Local privilege-escalation learning playground: read-only checks, sandboxed exploit demos, hardening guidance, and reports."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["security", "education", "privesc", "defensive"]
+
+[project.scripts]
+privesc-playground = "privesc.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["privesc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
